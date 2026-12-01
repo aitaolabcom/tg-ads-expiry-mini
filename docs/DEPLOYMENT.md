@@ -10,7 +10,7 @@
 ## 2. 全新安装
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/tg-ads-expiry-mini.git
+git clone https://github.com/aitaolabcom/tg-ads-expiry-mini.git
 cd tg-ads-expiry-mini
 cp .env.example .env
 chmod 600 .env

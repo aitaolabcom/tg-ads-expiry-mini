@@ -24,14 +24,14 @@
 - **黑名单**：频道主在客户详情点击「加入黑名单」，该客户立即无法操作 Bot、不会收到私聊提醒；可在客户详情或客户列表内的黑名单页解除。即使客户换了 @用户名，封禁仍按 Telegram 账号 ID 生效。机器人从未提供向频道主转发客户聊天的功能。
 - 数据保存在 **SQLite WAL**；纯 Python 3.12、aiogram 3.34、Docker Compose；无 Web 管理后台、无宿主端口映射。
 
-> **首次 GitHub 发布：** 请先阅读 [docs/PUBLISH_GITHUB.md](docs/PUBLISH_GITHUB.md)，并将下方 `YOUR_GITHUB_USERNAME` 换成实际开源账号名称。
+> **项目仓库：** [aitaolabcom/tg-ads-expiry-mini](https://github.com/aitaolabcom/tg-ads-expiry-mini)。
 
 ## 5 分钟 Docker 部署（Ubuntu 24.04 等 Linux）
 
 需要 Docker Engine、Docker Compose 插件以及可访问 Telegram Bot API 的网络。**一个 Bot Token 同一时间只允许一个 Poller。** 在 Telegram 找 [@BotFather](https://t.me/BotFather) 创建 Bot 并取得 Token。
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/tg-ads-expiry-mini.git
+git clone https://github.com/aitaolabcom/tg-ads-expiry-mini.git
 cd tg-ads-expiry-mini
 cp .env.example .env
 # 用编辑器填写 BOT_TOKEN 和 OWNER_TELEGRAM_ID，不要把内容粘贴到聊天/issue
@@ -121,6 +121,10 @@ python -m pytest -q
 ## 在自己的 GitHub 上发布
 
 参见 [GitHub 发布指南](docs/PUBLISH_GITHUB.md)。提供 Windows PowerShell 与 Linux 一键发布脚本，需 GitHub CLI 登录。
+
+## 开源授权
+
+本项目源码采用 [MIT License](LICENSE)，允许免费使用、修改、分发与商业化；再分发软件或其实质部分时，须保留适用的版权及许可声明。直接 Python 依赖的授权信息见 [第三方依赖说明](THIRD_PARTY_NOTICES.md)。
 
 ## 安全和开源
 
