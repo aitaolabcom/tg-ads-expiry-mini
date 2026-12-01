@@ -1,0 +1,31 @@
+name: tg-renewal-mini-v1
+services:
+  bot:
+    profiles: ["live"]
+    build: .
+    restart: "no"   # prototype: don't restart-loop after Telegram 409 or failed preflight
+    env_file: [.env]
+    environment:
+      DB_PATH: /data/bot.sqlite
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    user: "1000:1000"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-m", "botapp.health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
